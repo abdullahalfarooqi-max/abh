@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Abdullah Business Hub — Pure Organic Honey, Olive Oil & Desi Ghee</title>
+  <meta name="description" content="Shop 100% pure, single-origin Raw Sidr Honey, Cold-Pressed Extra Virgin Olive Oil, and Traditional Bilona Desi Ghee from Abdullah Business Hub." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,700;1,9..144,600&family=Noto+Nastaliq+Urdu:wght@400;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/assets/css/theme.css" />
+  <link rel="stylesheet" href="/assets/css/storefront.css" />
+</head>
+<body>
+  <!-- Top Announcement Ribbon -->
+  <div class="announcement-bar">
+    <span id="announcement-text">100% Lab-Tested Pure Organic • Free Delivery Above Rs. 5,000 • Cash on Delivery Available</span>
+  </div>
+
+  <!-- Sticky Navigation Header -->
+  <header class="site-header" id="site-header">
+    <div class="container header-inner">
+      <a href="#top" class="brand-mark">
+        <div class="brand-emblem" aria-hidden="true">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 2L19 6.5V17.5L12 22L5 17.5V6.5L12 2Z" />
+            <path d="M12 7C12 10.5 9.5 12.5 9.5 14.5C9.5 16 10.6 17 12 17C13.4 17 14.5 16 14.5 14.5C14.5 12.5 12 10.5 12 7Z" fill="currentColor" stroke="none"/>
+          </svg>
+        </div>
+        <div class="brand-text-group">
+          <span class="brand-name" id="header-brand-name">Abdullah Business Hub</span>
+          <span class="brand-sub" id="header-brand-sub">Pure Organic Provisions</span>
+        </div>
+      </a>
+
+      <nav class="nav-links" id="nav-links">
+        <a href="#collections" class="nav-link" data-i18n="collections">Collections</a>
+        <a href="#purity" class="nav-link" data-i18n="purity">Our Purity</a>
+        <button type="button" class="nav-link" id="open-track-btn" data-i18n="trackOrder">Track Order</button>
+        <a href="/admin.html" class="nav-link" style="color: var(--amber-rich);" data-i18n="sellerStudio">Seller Studio</a>
+      </nav>
+
+      <div class="header-actions">
+        <div class="lang-switch" role="group" aria-label="Language switcher">
+          <button type="button" class="lang-btn active" data-lang="en">EN</button>
+          <button type="button" class="lang-btn" data-lang="ur">اردو</button>
+        </div>
+        <button type="button" class="bag-btn" id="open-bag-btn">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/>
+            <line x1="3" y1="6" x2="21" y2="6"/>
+            <path d="M16 10a4 4 0 0 1-8 0"/>
+          </svg>
+          <span data-i18n="bag">Bag</span>
+          <span class="bag-count" id="bag-count">0</span>
+        </button>
+        <button type="button" class="mobile-menu-btn" id="mobile-menu-btn" aria-label="Menu">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Hero Editorial Section -->
+    <section class="hero-section">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <span class="pill pill-amber">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.9 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l7.1-1.01L12 2z"/></svg>
+            <span data-i18n="heroPill">100% Pure & Lab-Verified Harvests</span>
+          </span>
+          <h1 class="hero-title" id="hero-title" data-i18n="heroTitle">Pure From Nature. Honest To Your Table.</h1>
+          <p class="hero-subtitle" id="hero-subtitle" data-i18n="heroSub">
+            Abdullah Business Hub curates single-origin Raw Honey, Cold-Pressed Extra Virgin Olive Oil, and Traditional Bilona Desi Ghee — direct from trusted farms without a single drop of compromise.
+          </p>
+          <div class="hero-actions">
+            <a href="#catalog" class="btn btn-primary btn-lg" data-i18n="exploreBtn">Explore Organic Collection</a>
+            <a href="#" id="hero-whatsapp-link" target="_blank" rel="noopener" class="btn btn-outline btn-lg" data-i18n="whatsappBtn">Order on WhatsApp</a>
+          </div>
+          <div class="hero-stats">
+            <div class="stat-item">
+              <strong data-i18n="statOrigin">Single-Origin</strong>
+              <span data-i18n="statOriginSub">Direct Farm Harvests</span>
+            </div>
+            <div class="stat-item">
+              <strong data-i18n="statPure">0% Additives</strong>
+              <span data-i18n="statPureSub">No Sugar or Seed Oils</span>
+            </div>
+            <div class="stat-item">
+              <strong data-i18n="statPack">Glass Sealed</strong>
+              <span data-i18n="statPackSub">Hygienic Batch Packaging</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-visual-wrap">
+          <div class="hero-frame">
+            <img src="/assets/images/hero-organic.jpg" alt="Abdullah Business Hub Raw Honey, Cold-Pressed Olive Oil, and Bilona Desi Ghee" />
+            <div class="hero-floating-card">
+              <div class="badge-group">
+                <div class="seal-icon">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+                    <path d="M9 12l2 2 4-4"/>
+                  </svg>
+                </div>
+                <div>
+                  <strong data-i18n="puritySealTitle">ABH Batch Purity Guarantee</strong>
+                  <small data-i18n="puritySealSub">Honey • Olive Oil • Desi Ghee</small>
+                </div>
+              </div>
+              <a href="/admin.html" class="btn btn-amber btn-sm" data-i18n="listProductsBtn">+ List Products</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Curated Category Spotlight -->
+    <section class="section section-linen" id="collections">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2 class="section-title" data-i18n="catHeading">Curated Organic Categories</h2>
+            <p class="section-desc" data-i18n="catSub">Three pillars of sunnah & traditional nourishment, thoughtfully sourced and small-batch packed.</p>
+          </div>
+          <a href="/admin.html" class="btn btn-outline btn-sm" data-i18n="manageCatsBtn">+ Manage Categories</a>
+        </div>
+        <div class="categories-grid" id="categories-grid"></div>
+      </div>
+    </section>
+
+    <!-- Filterable Product Catalog -->
+    <section class="section" id="catalog">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2 class="section-title" data-i18n="allProducts">All Organic Products</h2>
+            <p class="section-desc" id="catalog-count-label">Fresh harvest jars & bottles ready for doorstep delivery.</p>
+          </div>
+        </div>
+
+        <div class="catalog-controls">
+          <div class="filter-pills" id="category-filters"></div>
+          <div class="search-sort-row">
+            <div class="search-input-wrap">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
+              </svg>
+              <input type="search" id="catalog-search" class="input" placeholder="Search Sidr honey, cold-pressed olive oil, desi ghee..." />
+            </div>
+            <label class="stock-toggle">
+              <input type="checkbox" id="in-stock-only" />
+              <span data-i18n="inStockOnly">In Stock Only</span>
+            </label>
+            <select id="catalog-sort" class="select" style="width: auto; min-width: 190px;">
+              <option value="featured" data-i18n="sortFeatured">Sort: Featured</option>
+              <option value="price-asc" data-i18n="sortLow">Price: Low to High</option>
+              <option value="price-desc" data-i18n="sortHigh">Price: High to Low</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="products-grid" id="products-grid"></div>
+      </div>
+    </section>
+
+    <!-- Our Purity Promise & At-Home Verification -->
+    <section class="section section-linen" id="purity">
+      <div class="container purity-grid">
+        <div class="purity-visual">
+          <img src="/assets/images/purity-story.jpg" onerror="this.src='/assets/images/hero-organic.jpg'" alt="ABH Pure Organic Harvest Sourcing" />
+        </div>
+        <div>
+          <span class="pill pill-forest" data-i18n="purityCharterBadge">ABH Purity Charter</span>
+          <h2 class="section-title" style="margin-top: 12px;" data-i18n="purityTitle">Why Families Trust Abdullah Business Hub</h2>
+          <p class="section-desc" data-i18n="puritySub">Every batch is checked for moisture, purity, and natural aroma before it earns our seal.</p>
+
+          <div class="pillars-list">
+            <div class="pillar-card">
+              <h4 data-i18n="pillar1Title">1. Unheated Raw Honey</h4>
+              <p data-i18n="pillar1Desc">Zero sugar feeding, zero flash-pasteurization. Natural pollen and enzymes remain intact.</p>
+            </div>
+            <div class="pillar-card">
+              <h4 data-i18n="pillar2Title">2. Cold-Pressed &lt; 27°C</h4>
+              <p data-i18n="pillar2Desc">Mechanical first-press olive oil packed in dark UV-shielded glass for peak antioxidants.</p>
+            </div>
+            <div class="pillar-card">
+              <h4 data-i18n="pillar3Title">3. True Curd Bilona Ghee</h4>
+              <p data-i18n="pillar3Desc">Made from cultured whole-milk curd makhan, never synthetic cream or vegetable fat.</p>
+            </div>
+            <div class="pillar-card">
+              <h4 data-i18n="pillar4Title">4. Transparent Batching</h4>
+              <p data-i18n="pillar4Desc">100% refund promise if any lab test finds adulteration in your ABH sealed jar.</p>
+            </div>
+          </div>
+
+          <div class="verify-box">
+            <strong style="font-size: 1.05rem;" data-i18n="verifyTitle">Check Purity At Home</strong>
+            <div class="verify-tabs" id="verify-tabs">
+              <button type="button" class="verify-tab active" data-verify="honey" data-i18n="verifyHoneyTab">Raw Honey Test</button>
+              <button type="button" class="verify-tab" data-verify="olive" data-i18n="verifyOliveTab">Olive Oil Fridge Test</button>
+              <button type="button" class="verify-tab" data-verify="ghee" data-i18n="verifyGheeTab">Desi Ghee Palm Test</button>
+            </div>
+            <div class="verify-content" id="verify-content">
+              Pure raw honey stays thick and settles gently to the bottom of a glass of cool water before slowly dissolving—and raw floral honey naturally granulates over winter months without losing quality.
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Customer Trust & FAQs -->
+    <section class="section">
+      <div class="container faq-grid">
+        <div>
+          <h2 class="section-title">Words From Our Households</h2>
+          <p class="section-desc" style="margin-bottom: 20px;">Real feedback from families enjoying pure pantry staples.</p>
+          <div class="reviews-stack">
+            <div class="review-card">
+              <div class="review-stars">★★★★★</div>
+              <p>"The Royal Sidr Honey has that unmistakable deep aroma we only used to find directly in Karak. Packed cleanly in a thick glass jar."</p>
+              <div class="review-author">Tariq Mehmood — Islamabad</div>
+            </div>
+            <div class="review-card">
+              <div class="review-stars">★★★★★</div>
+              <p>"Ordered the A2 Cow Bilona Desi Ghee and Extra Virgin Olive Oil together. You can tell immediately from the granular texture and peppery olive finish that both are genuine."</p>
+              <div class="review-author">Ayesha Siddiqui — Lahore</div>
+            </div>
+          </div>
+        </div>
+
+        <div>
+          <h2 class="section-title" data-i18n="faqTitle">Frequently Asked Questions</h2>
+          <p class="section-desc" style="margin-bottom: 20px;">Everything about shipping, purity & bulk orders.</p>
+          <div class="faq-list">
+            <details class="faq-item" open>
+              <summary>How do I know your honey, olive oil & ghee are 100% pure?</summary>
+              <p>We work directly with verified farms and small-scale harvesters, batch-testing moisture, acidity, and purity before bottling in glass jars without preservatives or blending.</p>
+            </details>
+            <details class="faq-item">
+              <summary>Do you offer Cash on Delivery across Pakistan?</summary>
+              <p>Yes! You can place your order right here with Cash on Delivery, or confirm via WhatsApp. Orders above Rs. 5,000 qualify for free delivery nationwide.</p>
+            </details>
+            <details class="faq-item">
+              <summary>Why does pure honey sometimes crystallize in winter?</summary>
+              <p>Natural raw honey contains glucose and pollen, which gently crystallize in cooler temperatures—a hallmark of unheated, unadulterated honey. Place the closed jar in warm water to soften.</p>
+            </details>
+            <details class="faq-item">
+              <summary>Can I add or update products myself as the store owner?</summary>
+              <p>Yes! Open the <a href="/admin.html" style="color: var(--amber-rich); font-weight: 700; text-decoration: underline;">Seller Studio</a> to add new organic categories, upload product photos, set sizes/prices, and manage customer orders anytime.</p>
+            </details>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-col">
+          <h4 id="footer-brand-name">Abdullah Business Hub</h4>
+          <p style="margin: 0; font-size: 0.9rem; color: #CFC7B8;" data-i18n="footerNote">
+            Pure Organic Provisions • Honey, Cold-Pressed Olive Oil & Traditional Desi Ghee.
+          </p>
+        </div>
+        <div class="footer-col">
+          <h4>Shop</h4>
+          <ul class="footer-links">
+            <li><a href="#catalog">All Organic Products</a></li>
+            <li><a href="#collections">Categories</a></li>
+            <li><a href="#purity">Purity Guarantee</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Owner & Orders</h4>
+          <ul class="footer-links">
+            <li><a href="/admin.html">Seller Listing Studio</a></li>
+            <li><button type="button" id="footer-track-btn" style="background:none;border:none;padding:0;cursor:pointer;font-size:inherit;color:inherit;">Track Order</button></li>
+            <li><a href="#" id="footer-whatsapp-link" target="_blank" rel="noopener">WhatsApp Support</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Direct Contact</h4>
+          <ul class="footer-links">
+            <li id="footer-email">orders@abdullahbusinesshub.com</li>
+            <li id="footer-origin">Pakistan • Nationwide Delivery</li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© <span id="year-now"></span> Abdullah Business Hub. All rights reserved.</span>
+        <span>Pure Harvest • Honest Table</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Shared Overlay Backdrop -->
+  <div class="backdrop" id="backdrop"></div>
+
+  <!-- Product Detail Modal -->
+  <div class="modal" id="product-modal" role="dialog" aria-modal="true" aria-labelledby="pm-title">
+    <button type="button" class="modal-close" id="pm-close" aria-label="Close">✕</button>
+    <div class="modal-body-grid" id="pm-content"></div>
+  </div>
+
+  <!-- Order Tracking Modal -->
+  <div class="modal" id="track-modal" role="dialog" aria-modal="true" style="max-width: 540px;">
+    <button type="button" class="modal-close" id="track-close" aria-label="Close">✕</button>
+    <div style="padding: 28px;">
+      <h3 class="section-title" style="font-size: 1.5rem;" data-i18n="trackTitle">Track Your ABH Order</h3>
+      <form id="track-form" style="display: flex; gap: 10px; margin-top: 16px;">
+        <input type="text" id="track-code-input" class="input" placeholder="ABH-1001" required />
+        <button type="submit" class="btn btn-primary" data-i18n="trackBtn">Check Status</button>
+      </form>
+      <div id="track-result" style="margin-top: 18px;"></div>
+    </div>
+  </div>
+
+  <!-- Slide-Over Shopping Bag & Checkout Drawer -->
+  <aside class="drawer" id="bag-drawer" aria-label="Shopping Bag">
+    <div class="drawer-head">
+      <h3><span data-i18n="bag">Bag</span> (<span id="drawer-bag-count">0</span>)</h3>
+      <button type="button" class="btn btn-ghost btn-sm" id="close-bag-btn">✕</button>
+    </div>
+    <div class="shipping-progress-wrap">
+      <div id="shipping-msg">Free delivery progress</div>
+      <div class="progress-track"><div class="progress-fill" id="shipping-progress-bar" style="width: 0%;"></div></div>
+    </div>
+    <div class="drawer-body" id="bag-items-container"></div>
+    <div class="drawer-foot" id="bag-footer"></div>
+  </aside>
+
+  <script src="/assets/js/store-core.js"></script>
+  <script src="/assets/js/storefront.js"></script>
+</body>
+</html>

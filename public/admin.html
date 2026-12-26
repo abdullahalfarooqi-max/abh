@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Seller Listing Studio — Abdullah Business Hub</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Noto+Nastaliq+Urdu:wght@400;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/assets/css/theme.css" />
+  <link rel="stylesheet" href="/assets/css/admin.css" />
+</head>
+<body class="admin-shell">
+  <header class="admin-topbar">
+    <div class="container admin-topbar-inner">
+      <div class="admin-brand">
+        <a href="/" class="btn btn-ghost btn-sm" style="background:rgba(255,255,255,0.12);color:#FAF7F2;border-color:rgba(255,255,255,0.2);">
+          ← <span data-adm="viewStore">View Store</span>
+        </a>
+        <div>
+          <h1 data-adm="studioTitle">ABH Seller Listing Studio</h1>
+          <small data-adm="studioSub">Manage Organic Products, Categories & Orders</small>
+        </div>
+      </div>
+
+      <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap;">
+        <span class="mode-badge" id="backend-mode-badge">
+          <span class="mode-dot" id="backend-mode-dot"></span>
+          <span id="backend-mode-text">Checking storage...</span>
+        </span>
+        <div class="lang-switch admin-lang-switch">
+          <button type="button" class="lang-btn active" data-lang="en">EN</button>
+          <button type="button" class="lang-btn" data-lang="ur">اردو</button>
+        </div>
+        <button type="button" class="btn btn-amber btn-sm" id="logout-btn" style="display:none;" data-adm="logout">Lock Studio</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Login Gate -->
+  <section class="login-gate" id="login-gate">
+    <div class="login-card">
+      <span class="pill pill-amber" style="margin-bottom:10px;">Owner Access</span>
+      <h2 data-adm="loginHeading">Open Seller Studio</h2>
+      <p class="muted" style="margin:0 0 18px; font-size:0.92rem;" data-adm="loginSub">
+        Enter your seller passcode to add products, upload photos, update prices, and manage customer orders.
+      </p>
+      <form id="login-form" style="display:flex; flex-direction:column; gap:14px;">
+        <div class="field">
+          <label data-adm="passcodeLabel">Seller Passcode</label>
+          <input type="password" id="passcode-input" class="input" placeholder="Enter passcode (default: abh2026)" required />
+        </div>
+        <button type="submit" class="btn btn-primary btn-lg" data-adm="unlockBtn">Unlock Studio</button>
+      </form>
+      <div style="margin-top:14px; padding:12px; background:var(--bg-linen); border-radius:var(--radius-sm); font-size:0.82rem; color:var(--ink-soft);">
+        <strong>First-time setup tip:</strong> Default passcode is <code>abh2026</code>. You can change it anytime inside <strong>Store Settings</strong>.
+      </div>
+    </div>
+  </section>
+
+  <!-- Authenticated Seller Dashboard -->
+  <main class="admin-main" id="admin-workspace" style="display:none;">
+    <div class="container">
+      <div class="kpi-grid" id="kpi-grid"></div>
+
+      <div class="studio-tabs" id="studio-tabs">
+        <button type="button" class="studio-tab active" data-tab="products" data-adm="tabProducts">Products & Listings</button>
+        <button type="button" class="studio-tab" data-tab="categories" data-adm="tabCategories">Categories</button>
+        <button type="button" class="studio-tab" data-tab="orders" data-adm="tabOrders">Customer Orders</button>
+        <button type="button" class="studio-tab" data-tab="settings" data-adm="tabSettings">Store Settings & Backup</button>
+      </div>
+
+      <!-- TAB 1: PRODUCTS -->
+      <section class="panel-card" id="tab-products">
+        <div class="toolbar-row">
+          <div style="display:flex; gap:10px; flex-wrap:wrap; flex:1;">
+            <input type="search" id="adm-prod-search" class="input" style="max-width:300px;" placeholder="Search products..." />
+            <select id="adm-cat-filter" class="select" style="max-width:220px;"></select>
+          </div>
+          <button type="button" class="btn btn-primary" id="new-product-btn" data-adm="addProductBtn">+ Add New Product</button>
+        </div>
+
+        <div class="table-wrap">
+          <table class="admin-table">
+            <thead>
+              <tr>
+                <th>Product</th>
+                <th>Category</th>
+                <th>Price / Variants</th>
+                <th>Stock</th>
+                <th>Featured</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="products-tbody"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- TAB 2: CATEGORIES -->
+      <section class="panel-card" id="tab-categories" style="display:none;">
+        <div class="toolbar-row">
+          <div>
+            <h3 style="margin:0; font-family:var(--font-display); color:var(--forest-deep);" data-adm="catMgrTitle">Organic Product Categories</h3>
+            <p class="muted" style="margin:4px 0 0; font-size:0.88rem;">Add more categories anytime (e.g. Organic Spices, Dry Fruits, Herbal Oils).</p>
+          </div>
+          <button type="button" class="btn btn-primary" id="new-category-btn">+ Add Category</button>
+        </div>
+        <div id="categories-list" style="display:grid; grid-template-columns:repeat(auto-fit, minmax(280px, 1fr)); gap:14px;"></div>
+      </section>
+
+      <!-- TAB 3: ORDERS -->
+      <section class="panel-card" id="tab-orders" style="display:none;">
+        <div class="toolbar-row">
+          <div>
+            <h3 style="margin:0; font-family:var(--font-display); color:var(--forest-deep);" data-adm="ordersMgrTitle">Customer Orders</h3>
+            <p class="muted" style="margin:4px 0 0; font-size:0.88rem;">Track Cash on Delivery & online orders and update dispatch status.</p>
+          </div>
+          <button type="button" class="btn btn-outline btn-sm" id="refresh-orders-btn">Refresh Orders</button>
+        </div>
+        <div id="orders-list"></div>
+      </section>
+
+      <!-- TAB 4: SETTINGS & BACKUP -->
+      <section class="panel-card" id="tab-settings" style="display:none;">
+        <h3 style="margin:0 0 16px; font-family:var(--font-display); color:var(--forest-deep);" data-adm="settingsTitle">Storefront Settings & Passcode</h3>
+        <form id="settings-form" style="display:flex; flex-direction:column; gap:16px;">
+          <div class="form-grid-2">
+            <div class="field">
+              <label>Business / Store Name</label>
+              <input type="text" name="brand_name" class="input" required />
+            </div>
+            <div class="field">
+              <label>WhatsApp Order Number (with country code, e.g. 923001234567)</label>
+              <input type="text" name="whatsapp_number" class="input" required />
+            </div>
+            <div class="field">
+              <label>Announcement Banner (English)</label>
+              <input type="text" name="announcement_en" class="input" />
+            </div>
+            <div class="field">
+              <label>Announcement Banner (Urdu / اردو)</label>
+              <input type="text" name="announcement_ur" class="input urdu-text" />
+            </div>
+            <div class="field">
+              <label>Support Email</label>
+              <input type="email" name="support_email" class="input" />
+            </div>
+            <div class="field">
+              <label>Currency Prefix</label>
+              <input type="text" name="currency" class="input" value="Rs." />
+            </div>
+            <div class="field">
+              <label>Free Delivery Threshold (Amount)</label>
+              <input type="number" name="free_shipping_threshold" class="input" min="0" />
+            </div>
+            <div class="field">
+              <label>Standard Delivery Fee</label>
+              <input type="number" name="delivery_fee" class="input" min="0" />
+            </div>
+          </div>
+
+          <div class="field" style="max-width:340px;">
+            <label>Change Seller Passcode (leave blank to keep current)</label>
+            <input type="password" name="new_passcode" class="input" placeholder="Minimum 4 characters" />
+          </div>
+
+          <div>
+            <button type="submit" class="btn btn-primary">Save Settings</button>
+          </div>
+        </form>
+
+        <hr style="border:none; border-top:1px solid var(--border); margin:28px 0;" />
+
+        <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:14px;">
+          <div>
+            <h4 style="margin:0 0 4px; color:var(--forest-deep);">Catalog Backup & Hosting Migration</h4>
+            <p class="muted" style="margin:0; font-size:0.86rem;">Download all your products and categories as JSON or restore from a backup anytime.</p>
+          </div>
+          <div style="display:flex; gap:10px; flex-wrap:wrap;">
+            <button type="button" class="btn btn-outline btn-sm" id="export-json-btn">Export Catalog JSON</button>
+            <label class="btn btn-amber btn-sm" style="cursor:pointer;">
+              Import Catalog JSON
+              <input type="file" id="import-json-input" accept="application/json,.json" hidden />
+            </label>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <!-- Overlay Backdrop -->
+  <div class="backdrop" id="adm-backdrop"></div>
+
+  <!-- Product Add/Edit Modal -->
+  <div class="modal" id="product-editor-modal" style="max-width: 820px;">
+    <button type="button" class="modal-close" id="pe-close">✕</button>
+    <div style="padding:26px;">
+      <h3 id="pe-heading" style="margin:0 0 18px; font-family:var(--font-display); font-size:1.5rem; color:var(--forest-deep);">Add New Product</h3>
+      <form id="product-editor-form" style="display:flex; flex-direction:column; gap:16px;">
+        <input type="hidden" name="id" />
+
+        <div class="form-grid-2">
+          <div class="field">
+            <label>Product Name (English) *</label>
+            <input type="text" name="name_en" class="input" required placeholder="e.g. Royal Sidr Raw Honey" />
+          </div>
+          <div class="field">
+            <label>Product Name (Urdu / اردو نام)</label>
+            <input type="text" name="name_ur" class="input urdu-text" placeholder="مثال: شاہی بیری کا خالص شہد" />
+          </div>
+        </div>
+
+        <div class="form-grid-3">
+          <div class="field">
+            <label>Category *</label>
+            <select name="category_id" id="pe-category-select" class="select" required></select>
+          </div>
+          <div class="field">
+            <label>Harvest Origin</label>
+            <input type="text" name="origin" class="input" placeholder="e.g. Karak / Chakwal / Sargodha" />
+          </div>
+          <div class="field">
+            <label>Purity Badge</label>
+            <input type="text" name="purity_badge" class="input" placeholder="e.g. Lab-Tested Raw" />
+          </div>
+        </div>
+
+        <!-- Product Image Upload + Studio Presets -->
+        <div class="field">
+          <label>Product Photo (Upload from computer/phone or choose preset)</label>
+          <div class="upload-box">
+            <img id="pe-img-preview" class="upload-preview" src="/assets/images/sidr-honey.jpg" alt="Preview" />
+            <div style="flex:1; min-width:220px; display:flex; flex-direction:column; gap:8px;">
+              <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
+                <label class="btn btn-amber btn-sm" style="cursor:pointer;">
+                  Upload Photo
+                  <input type="file" id="pe-file-input" accept="image/*" hidden />
+                </label>
+                <span class="muted" style="font-size:0.8rem;">PNG, JPG or WEBP</span>
+              </div>
+              <input type="text" name="image_url" id="pe-image-url" class="input" placeholder="/assets/images/sidr-honey.jpg" />
+              <div class="preset-thumbs" id="pe-preset-thumbs"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="form-grid-2">
+          <div class="field">
+            <label>Short Tagline (English)</label>
+            <input type="text" name="tagline_en" class="input" placeholder="Single-Origin Harvest • Cold-Pressed" />
+          </div>
+          <div class="field">
+            <label>Short Tagline (Urdu / اردو)</label>
+            <input type="text" name="tagline_ur" class="input urdu-text" placeholder="قدرت کا خالص تحفہ" />
+          </div>
+        </div>
+
+        <!-- Variants Builder -->
+        <div class="field">
+          <div style="display:flex; justify-content:space-between; align-items:center;">
+            <label>Size / Weight Options & Pricing (Rs.)</label>
+            <button type="button" class="btn btn-ghost btn-sm" id="add-variant-row-btn">+ Add Size Option</button>
+          </div>
+          <div id="variants-container"></div>
+        </div>
+
+        <div class="form-grid-3">
+          <div class="field">
+            <label>Stock Quantity</label>
+            <input type="number" name="stock_qty" class="input" min="0" value="25" />
+          </div>
+          <label class="stock-toggle" style="margin-top:24px;">
+            <input type="checkbox" name="in_stock" checked />
+            <span>In Stock (Available)</span>
+          </label>
+          <label class="stock-toggle" style="margin-top:24px;">
+            <input type="checkbox" name="featured" />
+            <span>Featured on Storefront</span>
+          </label>
+        </div>
+
+        <div class="form-grid-2">
+          <div class="field">
+            <label>Full Description (English)</label>
+            <textarea name="description_en" class="textarea" placeholder="Describe harvest purity, extraction method, and taste..."></textarea>
+          </div>
+          <div class="field">
+            <label>Full Description (Urdu / اردو تفصیل)</label>
+            <textarea name="description_ur" class="textarea urdu-text" placeholder="پروڈکٹ کی مکمل تفصیل اردو میں لکھیں..."></textarea>
+          </div>
+        </div>
+
+        <div class="field">
+          <label>Key Purity Benefits (one per line)</label>
+          <textarea name="benefits_text" class="textarea" style="min-height:70px;" placeholder="Zero sugar syrup or heating&#10;Glass jar sealed for freshness"></textarea>
+        </div>
+
+        <div style="display:flex; justify-content:flex-end; gap:10px; padding-top:8px;">
+          <button type="button" class="btn btn-outline" id="pe-cancel-btn">Cancel</button>
+          <button type="submit" class="btn btn-primary btn-lg" id="pe-save-btn">Save Product</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Category Editor Modal -->
+  <div class="modal" id="category-editor-modal" style="max-width: 540px;">
+    <button type="button" class="modal-close" id="ce-close">✕</button>
+    <div style="padding:26px;">
+      <h3 id="ce-heading" style="margin:0 0 16px; font-family:var(--font-display); color:var(--forest-deep);">Add Category</h3>
+      <form id="category-editor-form" style="display:flex; flex-direction:column; gap:14px;">
+        <input type="hidden" name="id" />
+        <div class="field">
+          <label>Category Name (English) *</label>
+          <input type="text" name="name_en" class="input" required placeholder="e.g. Organic Dry Fruits" />
+        </div>
+        <div class="field">
+          <label>Category Name (Urdu / اردو)</label>
+          <input type="text" name="name_ur" class="input urdu-text" placeholder="مثال: خالص خشک میوہ جات" />
+        </div>
+        <div class="field">
+          <label>Description (English)</label>
+          <textarea name="description_en" class="textarea" style="min-height:68px;"></textarea>
+        </div>
+        <div class="field">
+          <label>Description (Urdu)</label>
+          <textarea name="description_ur" class="textarea urdu-text" style="min-height:68px;"></textarea>
+        </div>
+        <div class="form-grid-2">
+          <div class="field">
+            <label>Icon Style</label>
+            <select name="icon" class="select">
+              <option value="honey">Honeycomb</option>
+              <option value="olive">Olive Leaf</option>
+              <option value="ghee">Golden Drop</option>
+              <option value="leaf">Organic Sun</option>
+            </select>
+          </div>
+          <div class="field">
+            <label>Accent Color</label>
+            <input type="color" name="accent_color" class="input" style="height:44px; padding:4px;" value="#2E5A44" />
+          </div>
+        </div>
+        <div style="display:flex; justify-content:flex-end; gap:10px;">
+          <button type="button" class="btn btn-outline" id="ce-cancel-btn">Cancel</button>
+          <button type="submit" class="btn btn-primary">Save Category</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="/assets/js/store-core.js"></script>
+  <script src="/assets/js/admin.js"></script>
+</body>
+</html>
